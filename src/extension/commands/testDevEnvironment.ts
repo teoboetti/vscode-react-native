@@ -71,16 +71,14 @@ export class TestDevEnvironment extends Command {
                         return false;
                     })) || false,
 
-            [ValidationCategoryE.Windows]:
-                (projectObserver && projectObserver.isRNWindowsProject) || false,
-            [ValidationCategoryE.macOS]:
-                (projectObserver && projectObserver.isRNMacosProject) || false,
+            [ValidationCategoryE.Windows]: projectObserver?.isRNWindowsProject ?? false,
+            [ValidationCategoryE.macOS]: projectObserver?.isRNMacosProject ?? false,
         } as const;
-        await (project && projectObserver
-            ? runChecks(
-                  shouldCheck,
-                  RNPackageVersionsToPackageVersion(projectObserver.rnPackageVersions),
-              )
-            : runChecks(shouldCheck));
+        await runChecks(
+            shouldCheck,
+            projectObserver
+                ? RNPackageVersionsToPackageVersion(projectObserver.rnPackageVersions)
+                : undefined,
+        );
     }
 }
